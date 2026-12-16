@@ -3,6 +3,8 @@ from dataclasses import dataclass
 from sqlite3 import Row
 
 FUSION_ACCIDENT_CHANCE = 0.01
+FUSION_XP_UNIT = 5
+SP_FUSION_XP_UNIT = 10
 
 
 ## FUSION RELATED.

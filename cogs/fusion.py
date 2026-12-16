@@ -7,10 +7,10 @@ from discord.ext import commands
 
 from entities.command_data import FUSION_COMMANDS, command_kwargs
 from entities.demon_data import TOO_WEAK_LEEWAY, DemonData
-from entities.fusion_data import FUSION_ACCIDENT_CHANCE, SpecialFusionShopData
+from entities.fusion_data import FUSION_ACCIDENT_CHANCE, FUSION_XP_UNIT, SP_FUSION_XP_UNIT, SpecialFusionShopData
 from helpers import checks, costs, encounter_utils, gets, utils
 from helpers.messages import FusionMsg
-from queries import currency_queries, demon_queries, fusion_queries, player_demons_queries, player_queries
+from queries import currency_queries, demon_queries, fusion_queries, gem_queries, player_demons_queries, player_queries
 from shared_enums import DemonRegistration, EmbedColours
 from views.common_view import ConfirmationView, MessageView
 from views.shop_view import SpecialFusionView
@@ -174,11 +174,14 @@ class Fusion(commands.Cog):
 			await player_demons_queries.set_demon_in_party(player_id, demon_result.id, set_in_party=True)
 
 		# Send final message.
-		await MessageView.send(
-			ctx.channel,
-			FusionMsg.fusion_completed(demon_result.race, demon_result.name, is_fusion_accident, new_to_comp),
-			thumbnail=dd.profile_img,
-			colour=dd.colour,
+		await asyncio.gather(
+			MessageView.send(
+				ctx.channel,
+				FusionMsg.fusion_completed(demon_result.race, demon_result.name, is_fusion_accident, new_to_comp),
+				thumbnail=dd.profile_img,
+				colour=dd.colour,
+			),
+			gem_queries.increase_gem_meter(player_id, unit=FUSION_XP_UNIT),
 		)
 
 	async def _try_fusion_accident(self, player_id: int, og_demon: DemonData, rank: int) -> DemonData:
@@ -294,11 +297,14 @@ class Fusion(commands.Cog):
 		new_to_comp = await player_demons_queries.add_demon_to_compendium(player_id, fused_demon.id, fused_demon.rank)
 
 		# Send final message.
-		await MessageView.reply(
-			interaction,
-			FusionMsg.fusion_completed(fused_demon.race, fused_demon.name, new_to_comp=new_to_comp),
-			thumbnail=dd.profile_img,
-			colour=dd.colour,
+		await asyncio.gather(
+			MessageView.reply(
+				interaction,
+				FusionMsg.fusion_completed(fused_demon.race, fused_demon.name, new_to_comp=new_to_comp),
+				thumbnail=dd.profile_img,
+				colour=dd.colour,
+			),
+			gem_queries.increase_gem_meter(player_id, unit=SP_FUSION_XP_UNIT),
 		)
 
 
