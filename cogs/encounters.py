@@ -7,10 +7,10 @@ import discord
 from discord.ext import commands
 
 from entities.command_data import ENCOUNTERS_COMMANDS, command_kwargs
-from entities.player_data import ENCOUNTER_WINDOW
+from entities.encounter_data import ENCOUNTER_WINDOW, ENCOUNTER_XP_UNIT
 from helpers import checks, encounter_utils, gets, utils
 from helpers.messages import EncountersMsg
-from queries import demon_queries, player_queries, server_level_queries, server_queries
+from queries import demon_queries, gem_queries, player_queries, server_level_queries, server_queries
 from views.common_view import MessageView
 from views.encounter_view import EncounterViewInitial
 
@@ -63,6 +63,7 @@ class Encounters(commands.Cog):
 		await asyncio.gather(
 			player_queries.set_encounter_timer(player_id, current_window),
 			EncounterViewInitial.start(send_to_channel, demon, player_data.user_id, count=count),
+			gem_queries.increase_gem_meter(player_id, unit=ENCOUNTER_XP_UNIT),
 		)
 
 	@checks.is_developer()

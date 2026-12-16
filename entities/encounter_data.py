@@ -2,6 +2,8 @@ from dataclasses import dataclass
 
 from shared_enums import Emotes, Personality, ResponseType, Tone
 
+ENCOUNTER_WINDOW = 1 * 3600
+ENCOUNTER_XP_UNIT = 5
 BUTTON_EMOTES = (Emotes.ONE, Emotes.TWO, Emotes.THREE)
 
 

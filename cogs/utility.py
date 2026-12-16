@@ -5,9 +5,9 @@ import discord
 from discord.ext import commands
 
 from entities import tutorial_data
-from entities.command_data import UTILITY_COMMANDS, command_kwargs
+from entities.command_data import DAILY_COOLDOWN, UTILITY_COMMANDS, command_kwargs
 from entities.demon_data import TOO_WEAK_LEEWAY
-from entities.player_data import DAILY_COOLDOWN, ENCOUNTER_WINDOW
+from entities.encounter_data import ENCOUNTER_WINDOW
 from helpers import checks, gets, utils
 from helpers.costs import daily_mag
 from helpers.messages import UtilityMsgs as Messages

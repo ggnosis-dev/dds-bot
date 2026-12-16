@@ -2,6 +2,7 @@ from dataclasses import dataclass
 
 from entities.demon_data import GREETING_LENGTH
 
+DAILY_COOLDOWN = 43200 * 2
 INPUT_DIVIDER = ";"
 
 

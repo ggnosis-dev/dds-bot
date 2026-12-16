@@ -34,7 +34,7 @@ async def get_gem_progress(player_id: int, demon_id: int) -> int:
 	return row[0] if row else 0
 
 
-async def increase_gem_meter(player_id: int, demon_id: int) -> bool:
+async def increase_gem_meter(player_id: int, unit: int = 1) -> bool:
 	"""
 	Add to player's gem meter and if they're over the threshold for finding a new gem, then return True.
 
@@ -44,25 +44,33 @@ async def increase_gem_meter(player_id: int, demon_id: int) -> bool:
 		bool: True if meter was full, False otherwise.
 	"""
 
+	selected_demon_id = await player_demons_queries.get_selected_demon_id(player_id)
+	if selected_demon_id is None:
+		return False
+
+	# Read player's stored rank for demon.
+	stored_rank = await player_demons_queries.get_player_demon_rank(player_id, selected_demon_id)
+
+	# Chat: 1 * 5 * 0.01 = 0.05
+	# Encounter/Fusion: 5 * 5 * 0.01 = 0.25
+	increment = unit * stored_rank * GEM_EXP_MULTIPLIER
+
 	# Do both transactions together if necessary.
 	with transaction() as conn:
-		# Read player's stored rank for demon.
-		stored_rank = await player_demons_queries.get_player_demon_rank(player_id, demon_id)
-		increment = stored_rank * GEM_EXP_MULTIPLIER
-
 		# Increase meter value.
-		query_write(
+		row = query_one(
 			"""
 				UPDATE player_demons
 				SET gem_meter = gem_meter + ?
+				-- JOIN players p ON pd.player_id = p.player_id
 				WHERE player_id = ? AND demon_id = ?
+				RETURNING gem_meter
 			""",
-			(increment, player_id, demon_id),
+			(increment, player_id, selected_demon_id),
 			conn=conn,
 		)
 
-		# Read gem progress.
-		meter_val = await get_gem_progress(player_id, demon_id)
+		meter_val = row[0] if row else 0
 
 		# Reset meter if gem found.
 		if meter_val >= GEM_METER_FULL:
@@ -73,7 +81,7 @@ async def increase_gem_meter(player_id: int, demon_id: int) -> bool:
 					SET gem_meter = gem_meter - ?
 					WHERE player_id = ? AND demon_id = ?
 				""",
-				(GEM_METER_FULL, player_id, demon_id),
+				(GEM_METER_FULL, player_id, selected_demon_id),
 				conn=conn,
 			)
 

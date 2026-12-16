@@ -6,8 +6,7 @@ from time import time
 import discord
 
 from entities.demon_data import TOO_WEAK_LEEWAY, DemonData
-from entities.encounter_data import JoinData, party_full_extra_responses
-from entities.player_data import ENCOUNTER_WINDOW
+from entities.encounter_data import ENCOUNTER_WINDOW, JoinData, party_full_extra_responses
 from helpers.messages import EncountersMsg
 from queries import badge_queries, item_queries, player_demons_queries, player_queries, server_queries
 from queries.currency_queries import update_mag

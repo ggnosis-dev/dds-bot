@@ -145,19 +145,18 @@ class GemCommands(commands.Cog):
 		if player_id is None:
 			return
 
-		selected_demon_id = await player_demons_queries.get_selected_demon_id(player_id)
-
-		if selected_demon_id is None:
-			return
-
 		# Increase exp towards finding a gem.
-		gem_found = await gem_queries.increase_gem_meter(player_id, selected_demon_id)
+		gem_found = await gem_queries.increase_gem_meter(player_id)
 
 		if gem_found:
+			selected_demon_id = await player_demons_queries.get_selected_demon_id(player_id)
+			assert selected_demon_id, "Can't be None or gem_found would not have triggered."
+
 			d = cast(DemonData, await demon_queries.get_demon_by_id(player_id, selected_demon_id))
 			server_id = gets.get_server_id(ctx)
 			new_gem = await gem_queries.add_gem(player_id, d.gems)
 
+			# Do popup if enabled.
 			if await player_queries.get_gem_notifs_enabled(player_id):
 				set_channel = await server_queries.get_dedicated_channel(server_id)
 				send_to_channel = self.bot.get_channel(set_channel) if set_channel else ctx.channel
