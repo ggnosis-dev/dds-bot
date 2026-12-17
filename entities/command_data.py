@@ -3,6 +3,7 @@ from dataclasses import dataclass
 from entities.demon_data import GREETING_LENGTH
 
 DAILY_COOLDOWN = 43200 * 2
+DAILY_XP_UNIT = 20
 INPUT_DIVIDER = ";"
 
 
@@ -191,8 +192,9 @@ PARTY_COMMANDS = {
 		aliases=["lead", "le"],
 		help=(
 			"-# View or set the status of the demon leading your Party."
-			"-# Add a demon's name to set that demon to lead the party."
-			" The selected demon will hunt for gemstones while you use the server."
+			" Add a demon's name to set that demon to lead the party."
+			" The selected demon will hunt for gemstones while you play the game and use the server."
+			"\n\n-# Encounters, dailies, fusions and chatting all contribute to the hunt."
 		),
 		usage=">leader | lead | le {opt: demon}",
 	),

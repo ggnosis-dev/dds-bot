@@ -7,7 +7,7 @@ from discord.ext import commands
 
 from entities.command_data import FUSION_COMMANDS, command_kwargs
 from entities.demon_data import TOO_WEAK_LEEWAY, DemonData
-from entities.fusion_data import FUSION_ACCIDENT_CHANCE, FUSION_XP_UNIT, SP_FUSION_XP_UNIT, SpecialFusionShopData
+from entities.fusion_data import FUSION_ACCIDENT_CHANCE, FUSION_XP_UNIT, SpecialFusionShopData
 from helpers import checks, costs, encounter_utils, gets, utils
 from helpers.messages import FusionMsg
 from queries import currency_queries, demon_queries, fusion_queries, gem_queries, player_demons_queries, player_queries
@@ -304,7 +304,7 @@ class Fusion(commands.Cog):
 				thumbnail=dd.profile_img,
 				colour=dd.colour,
 			),
-			gem_queries.increase_gem_meter(player_id, unit=SP_FUSION_XP_UNIT),
+			gem_queries.increase_gem_meter(player_id, unit=FUSION_XP_UNIT),
 		)
 
 

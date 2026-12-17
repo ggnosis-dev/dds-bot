@@ -5,13 +5,21 @@ import discord
 from discord.ext import commands
 
 from entities import tutorial_data
-from entities.command_data import DAILY_COOLDOWN, UTILITY_COMMANDS, command_kwargs
+from entities.command_data import DAILY_COOLDOWN, DAILY_XP_UNIT, UTILITY_COMMANDS, command_kwargs
 from entities.demon_data import TOO_WEAK_LEEWAY
 from entities.encounter_data import ENCOUNTER_WINDOW
 from helpers import checks, gets, utils
 from helpers.costs import daily_mag
 from helpers.messages import UtilityMsgs as Messages
-from queries import currency_queries, demon_queries, item_queries, player_queries, server_level_queries, server_queries
+from queries import (
+	currency_queries,
+	demon_queries,
+	gem_queries,
+	item_queries,
+	player_queries,
+	server_level_queries,
+	server_queries,
+)
 from views.common_view import ConfirmationView, MessageView
 from views.goal_view import GoalView
 from views.modals import NotificationsModal
@@ -73,6 +81,7 @@ class PlayerUtil(commands.Cog):
 			currency_queries.update_mag(player_data.player_id, add_mag),
 			player_queries.set_daily_timer(player_data.player_id),
 			MessageView.send(ctx.channel, message),
+			gem_queries.increase_gem_meter(player_id, unit=DAILY_XP_UNIT),
 		)
 
 	@checks.has_profile()

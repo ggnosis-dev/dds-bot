@@ -51,9 +51,14 @@ async def increase_gem_meter(player_id: int, unit: int = 1) -> bool:
 	# Read player's stored rank for demon.
 	stored_rank = await player_demons_queries.get_player_demon_rank(player_id, selected_demon_id)
 
-	# Chat: 1 * 5 * 0.01 = 0.05
-	# Encounter/Fusion: 5 * 5 * 0.01 = 0.25
-	increment = unit * stored_rank * GEM_EXP_MULTIPLIER
+	# Chat @ mult 0.1: 	1 * (0.1 * 1**2) 	= 0.1 === 1000 messages
+	# Chat @ rank 10: 	1 * (0.1 * 10**2) 	= 0.3162 === 316 messages
+	# Chat @ rank 50: 	1 * (0.1 * 50**2) 	= 0.707	 === 141 messages
+	# Daily: 			20 * (0.1 * 1**2) 	= 2 === 50 dailies
+	# Daily: 			20 * (0.1 * 100**2) = 20 === 5 dailies
+	# Encounter/Fusion:	10 * (0.1 * 1**2)	= 1 === 100 encounters
+	# increment = unit * (GEM_EXP_MULTIPLIER * sqrt(stored_rank))
+	increment = unit * (GEM_EXP_MULTIPLIER * stored_rank**0.5)
 
 	# Do both transactions together if necessary.
 	with transaction() as conn:
