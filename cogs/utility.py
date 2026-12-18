@@ -55,7 +55,10 @@ class PlayerUtil(commands.Cog):
 		stats = player_data.party_stats
 		stats_string = Messages.get_encounter_stats(server_data.rank_cap, stats.average, stats.strongest, TOO_WEAK_LEEWAY)
 
-		message = Messages.build_stuff_details(mag, encounter_string, daily_string, stats_string)
+		phase = utils.get_moon_phase()
+		moon_string = Messages.get_moon_phase(phase)
+
+		message = Messages.build_stuff_details(mag, encounter_string, daily_string, stats_string, moon_string)
 		await MessageView.send(ctx.channel, message)
 
 	@checks.has_profile()
