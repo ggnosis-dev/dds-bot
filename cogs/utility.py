@@ -7,7 +7,7 @@ from discord.ext import commands
 from entities import tutorial_data
 from entities.command_data import DAILY_COOLDOWN, DAILY_XP_UNIT, UTILITY_COMMANDS, command_kwargs
 from entities.demon_data import TOO_WEAK_LEEWAY
-from entities.encounter_data import ENCOUNTER_WINDOW
+from entities.game_data import ENCOUNTER_WINDOW
 from helpers import checks, gets, utils
 from helpers.costs import daily_mag
 from helpers.messages import UtilityMsgs as Messages

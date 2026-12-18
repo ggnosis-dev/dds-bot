@@ -5,7 +5,7 @@ from abc import ABC, abstractmethod
 import discord
 
 from entities.demon_data import DemonData
-from entities.encounter_data import BUTTON_EMOTES, AnswerData, ReactionData, TalkData
+from entities.game_data import BUTTON_EMOTES, AnswerData, ReactionData, TalkData
 from helpers import encounter_utils
 from helpers.format_utils import format_dialogue, format_greeting
 from helpers.messages import EncountersMsg as Messages

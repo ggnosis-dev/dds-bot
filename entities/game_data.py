@@ -6,6 +6,13 @@ ENCOUNTER_WINDOW = 1 * 3600
 ENCOUNTER_XP_UNIT = 10
 BUTTON_EMOTES = (Emotes.ONE, Emotes.TWO, Emotes.THREE)
 
+## Lunar cycle in seconds. 29.53 is the cycle, 86400 is seconds in a 24 hours.
+SYNODIC_MONTH = 29.53 * 86400
+
+## Need a known new moon to work out when the next will be.
+# KNOWN_NEW_MOON = int(datetime(2026, 12, 9, 0, 52, tzinfo=UTC).timestamp())
+KNOWN_NEW_MOON = 1796777520
+
 
 @dataclass
 class ReactionData:

@@ -7,7 +7,7 @@ import discord
 from discord.ext import commands
 
 from entities.command_data import ENCOUNTERS_COMMANDS, command_kwargs
-from entities.encounter_data import ENCOUNTER_WINDOW, ENCOUNTER_XP_UNIT
+from entities.game_data import ENCOUNTER_WINDOW, ENCOUNTER_XP_UNIT
 from helpers import checks, encounter_utils, gets, utils
 from helpers.messages import EncountersMsg
 from queries import demon_queries, gem_queries, player_queries, server_level_queries, server_queries

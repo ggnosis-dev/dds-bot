@@ -1,6 +1,6 @@
 from collections import defaultdict
 
-from entities.encounter_data import AnswerData, ReactionData, TalkData
+from entities.game_data import AnswerData, ReactionData, TalkData
 from helpers.db import query_all, query_one
 from shared_enums import Personality, ResponseType
 
