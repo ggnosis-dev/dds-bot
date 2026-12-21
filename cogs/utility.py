@@ -22,7 +22,7 @@ from queries import (
 )
 from views.common_view import ConfirmationView, MessageView
 from views.goal_view import GoalView
-from views.modals import NotificationsModal
+from views.modals import NotificationsModal, TimezoneModal
 
 
 class PlayerUtil(commands.Cog):
@@ -134,12 +134,12 @@ class ServerUtil(commands.Cog):
 		if channel is None:
 			channel_id = await server_queries.get_dedicated_channel(server_id)
 
-			# Show channel if it has been set.
+			# Show channel if it has been set previously.
 			if channel_id:
 				await MessageView.send(ctx.channel, Messages.show_dedicated_channel(channel_id))
 				return
 
-			# Show help otherwise.
+			# Show help if never set.
 			await MessageView.send(ctx.channel, Messages.no_input_given(UTILITY_COMMANDS["set_channel"]))
 			return
 
@@ -151,6 +151,37 @@ class ServerUtil(commands.Cog):
 			server_queries.set_dedicated_channel(server_id, channel_id),
 			MessageView.send(ctx.channel, Messages.set_dedicated_channel(channel_id)),
 		)
+
+	@checks.is_admin()
+	@checks.has_server_profile()
+	@commands.command(**command_kwargs(UTILITY_COMMANDS, "set_timezone"))
+	async def set_timezone_command(self, ctx: commands.Context) -> None:
+		"""Set the server's timezone using a select menu."""
+
+		server_id = gets.get_server(ctx).id
+		user_id = gets.get_user_id(ctx)
+
+		# Get timezone.
+		tz = await server_queries.get_timezone(server_id)
+
+		view = await ConfirmationView.send_view(
+			ctx,
+			Messages.update_timezone(tz),
+			user_id,
+			return_interaction=True,
+			confirm_label="Update",
+			deny_label=None,
+		)
+		update_clicked = await view.wait_for_response()
+		view_interaction = view.response_interaction
+
+		if not update_clicked or view_interaction is None:
+			return
+
+		# Pop notification modal.
+		modal = TimezoneModal(tz)
+		await view_interaction.response.send_modal(modal)
+		await modal.wait()
 
 
 class DevUtil(commands.Cog):

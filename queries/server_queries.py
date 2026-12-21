@@ -60,3 +60,15 @@ async def get_player_count(server_id: int) -> int:
 	)
 
 	return row[0] if row else 0
+
+
+async def get_timezone(server_id: int) -> str | None:
+	row = query_one(
+		"""
+			SELECT tz FROM servers
+			WHERE server_id = ?
+		""",
+		(server_id,),
+	)
+
+	return row[0] if row else None

@@ -47,7 +47,10 @@ def get_time_until(timer: int, duration: int) -> tuple[int, ...] | None:
 
 
 def get_moon_phase(unix_time: int | None = None) -> float:
-	"""Get the moon phase between 0.0 and 1.0 where 0.0 is new moon and 0.5 is full."""
+	"""
+	Get the moon phase between 0.0 and 1.0 where 0.0 is new moon and 0.5 is full.
+	Astral does this 0..28.
+	"""
 
 	if unix_time is None:
 		unix_time = int(time())
