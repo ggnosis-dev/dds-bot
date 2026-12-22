@@ -301,12 +301,12 @@ UTILITY_COMMANDS = {
 	),
 	"set_channel": CommandData(
 		name="set_channel",
-		help="-# Set the dedicated channel for encounters and alerts.",
+		help="-# **Admin Only.** Set the dedicated channel for encounters and alerts.",
 		usage=">set_channel {channel_id}",
 	),
 	"set_timezone": CommandData(
 		name="set_timezone",
-		help="-# Set the timezone for the server.",
+		help="-# **Admin Only.** Set the timezone for the server.",
 		usage=">set_timezone",
 	),
 	"stuff": CommandData(
