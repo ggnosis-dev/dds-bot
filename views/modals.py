@@ -1,5 +1,6 @@
 import discord
 
+from entities.server_data import TIMEZONE_OPTIONS
 from helpers.messages import UtilityMsgs as Messages
 from helpers.utils import get_valid_timezone
 from views.common_view import MessageView
@@ -28,35 +29,6 @@ class NotificationsModal(discord.ui.Modal):
 			checkboxes.append(cb)
 
 		self.checkboxes = checkboxes
-
-
-TIMEZONE_OPTIONS = {
-	"Pacific/Pago_Pago": "Midway Atoll",
-	"Pacific/Honolulu": "Hawaii",
-	"America/Anchorage": "Alaska",
-	"America/Los Angeles": "US Pacific",
-	"America/Denver": "US Mountain",
-	"America/Chicago": "US Central",
-	"America/New_York": "US Eastern",
-	"America/Mexico_City": "Mexico/Central America",
-	"America/Santiago": "Chile",
-	"America/Sao_Paulo": "Brazil",
-	"Europe/London": "UK/Ireland",
-	"Europe/Paris": "Central Europe",
-	"Europe/Athens": "Eastern Europe",
-	"Europe/Moscow": "Moscow",
-	"Asia/Tehran": "Iran",
-	"Asia/Dubai": "Gulf",
-	"Asia/Karachi": "Pakistan",
-	"Asia/Kolkata": "India",
-	"Asia/Dhaka": "Bangladesh",
-	"Asia/Bangkok": "Southeast Asia",
-	"Asia/Shanghai": "China",
-	"Asia/Tokyo": "Japan/Korea",
-	"Australia/Sydney": "Australia East",
-	"Pacific/Noumea": "New Caledonia",
-	"Pacific/Auckland": "New Zealand",
-}
 
 
 class TimezoneModal(discord.ui.Modal):
