@@ -1,4 +1,4 @@
-from helpers.db import query_one, query_write
+from helpers.db import query_all, query_one, query_write
 
 
 async def update_server_in_db(server_id: int) -> bool:
@@ -84,3 +84,15 @@ async def set_timezone(server_id: int, tz: str | None) -> bool:
 		(tz, server_id),
 	)
 	return rows_affected > 0
+
+
+async def get_server_times() -> list[tuple]:
+	rows = query_all(
+		"""
+			SELECT server_id, dedicated_channel, tz
+			FROM servers
+		"""
+	)
+
+	entries = [(row["server_id"], row["dedicated_channel"], row["tz"]) for row in rows]
+	return entries
