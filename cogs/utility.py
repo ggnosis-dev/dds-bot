@@ -183,6 +183,10 @@ class ServerUtil(commands.Cog):
 		await view_interaction.response.send_modal(modal)
 		await modal.wait()
 
+		# Update server DB.
+		selected_tz = modal.selected_tz
+		await server_queries.set_timezone(server_id, selected_tz)
+
 
 class DevUtil(commands.Cog):
 	def __init__(self, bot):

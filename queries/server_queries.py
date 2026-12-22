@@ -72,3 +72,15 @@ async def get_timezone(server_id: int) -> str | None:
 	)
 
 	return row[0] if row else None
+
+
+async def set_timezone(server_id: int, tz: str | None) -> bool:
+	rows_affected = query_write(
+		"""
+			UPDATE servers
+			SET tz = ?
+			WHERE server_id = ?
+		""",
+		(tz, server_id),
+	)
+	return rows_affected > 0

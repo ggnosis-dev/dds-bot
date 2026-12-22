@@ -1,6 +1,7 @@
 import re
 
 from time import time
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from entities.command_data import INPUT_DIVIDER
 from entities.game_data import KNOWN_NEW_MOON, SYNODIC_MONTH
@@ -58,3 +59,11 @@ def get_moon_phase(unix_time: int | None = None) -> float:
 	moon_phase = ((unix_time - KNOWN_NEW_MOON) / SYNODIC_MONTH) % 1
 
 	return moon_phase
+
+
+def get_valid_timezone(tz: str) -> bool:
+	try:
+		ZoneInfo(tz)
+		return True
+	except ZoneInfoNotFoundError:
+		return False

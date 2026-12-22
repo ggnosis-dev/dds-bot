@@ -1,6 +1,8 @@
 import discord
 
 from helpers.messages import UtilityMsgs as Messages
+from helpers.utils import get_valid_timezone
+from views.common_view import MessageView
 
 
 class NotificationsModal(discord.ui.Modal):
@@ -68,11 +70,29 @@ class TimezoneModal(discord.ui.Modal):
 		self._build_modal()
 
 	async def on_submit(self, interaction: discord.Interaction):
-		await interaction.response.defer()
-		self.stop()
+		# Prioritise input from the more specific input field.
+		if self.extra_input.value:
+			tz = (self.extra_input.value).replace(" ", "_")
 
-	async def on_select(self, interaction: discord.Interaction):
-		pass
+			# Check validity, either assign or respond.
+			if get_valid_timezone(tz):
+				self.selected_tz = tz
+			else:
+				await MessageView.reply(
+					interaction,
+					Messages.invalid_tz(tz),
+				)
+		# If more specific field had nothing, check select menu.
+		elif self.select.values:
+			self.selected_tz = self.select.values[0]
+		else:
+			self.selected_tz = None
+
+		await MessageView.reply(
+			interaction,
+			Messages.tz_updated(self.selected_tz),
+		)
+		self.stop()
 
 	def _build_modal(self):
 
@@ -83,10 +103,11 @@ class TimezoneModal(discord.ui.Modal):
 				label=name,
 				description=iana_key,
 				value=iana_key,
+				default=True if self.current_tz == iana_key else False,
 			)
 			for iana_key, name in TIMEZONE_OPTIONS.items()
 		]
-		self.select = discord.ui.Select(options=options)
+		self.select = discord.ui.Select(options=options, required=False)
 		self.add_item(discord.ui.Label(text="Select A Timezone", component=self.select))
 
 		self.extra_input = discord.ui.TextInput(

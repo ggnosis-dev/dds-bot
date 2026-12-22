@@ -1,5 +1,7 @@
 import re
 
+from datetime import datetime
+
 from entities.demon_data import DemonData
 from shared_enums import Emotes
 
@@ -56,3 +58,7 @@ def sanitise_input(message: str, max_length: int) -> str | None:
 			return None
 
 	return message
+
+
+def format_time(time: datetime) -> str:
+	return time.strftime("%I:%M %p")
