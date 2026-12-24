@@ -9,8 +9,11 @@ from helpers.format_utils import format_date_and_time
 from helpers.utils import get_moon_phase
 from queries import server_queries
 
-# 24 hours to cover all timezones.
+### 24 hours to cover all timezones.
 WINDOW = timedelta(days=1)
+
+### Every 15 minutes.
+EVERY_QUARTER_HOUR = [time(hour=h, minute=m) for h in range(24) for m in (0, 15, 30, 45)]
 
 
 class FullMoonEvent(commands.Cog):
@@ -68,19 +71,24 @@ class FullMoonEvent(commands.Cog):
 		print("INFO: Midnight Full Moon event ending: ", format_date_and_time(end))
 		self.check_midnight.cancel()
 
+		# Sleep for an hour so repeated loop won't pick previously used window.
+		await sleep_until(end + timedelta(hours=1))
+
 		# On loop, new window will be chosen.
 
-	# Every 15 minutes.
-	TIMES = [time(hour=h, minute=m) for h in range(24) for m in (0, 15, 30, 45)]
+	@check_full_moon.before_loop
+	async def before_check_full_moon(self) -> None:
+		print("INFO: Waiting for bot before starting Full Moon Event loop...")
+		await self.bot.wait_until_ready()
 
-	@tasks.loop(time=TIMES)
+	@tasks.loop(time=EVERY_QUARTER_HOUR)
 	async def check_midnight(self) -> None:
 		"""Run every 15 minutes as timezones are split like that."""
 
 		# Get current time.
 		now = datetime.now(UTC)
 		# now = now.replace(hour=0, minute=5, second=0, microsecond=0)
-		print("INFO: Checking if midnight in timezones.")
+		print("INFO: Checking if midnight in timezones, currently: UTC", now)
 
 		# Contains ID, dedicated channel and timezone info.
 		server_time_data = await server_queries.get_server_times()
