@@ -62,3 +62,7 @@ def sanitise_input(message: str, max_length: int) -> str | None:
 
 def format_time(time: datetime) -> str:
 	return time.strftime("%I:%M %p")
+
+
+def format_date_and_time(time: datetime) -> str:
+	return time.strftime("%d-%b-%Y %I:%M %p")
